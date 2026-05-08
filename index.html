@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传感器技术 - 感知世界的智能核心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 全局样式 */
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #4fc3f7;
+        }
+
+        /* 英雄区 */
+        .hero {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("https://picsum.photos/id/180/1920/1080");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #4fc3f7;
+            color: #333;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0288d1;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* 主体内容 */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            color: #1e3c72;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            width: 80px;
+            height: 4px;
+            background: #4fc3f7;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* 卡片布局 */
+        .card-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        /* 内容区块 */
+        .content-block {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+        }
+
+        .content-block h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        .content-block p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav a {
+                margin: 0 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">传感器技术</div>
+            <nav>
+                <a href="#intro">简介</a>
+                <a href="#type">分类</a>
+                <a href="#work">工作原理</a>
+                <a href="#apply">应用场景</a>
+                <a href="#future">未来趋势</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 首屏区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>传感器技术：连接物理世界与数字世界的桥梁</h1>
+            <p>传感器是智能设备的“五官”，能够感知温度、湿度、光线、压力、距离等物理量，并将其转化为电信号，是物联网、人工智能、自动化控制的核心基础。</p>
+            <a href="#intro" class="btn">了解更多</a>
+        </div>
+    </section>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <!-- 传感器简介 -->
+        <section id="intro">
+            <h2 class="section-title">传感器技术简介</h2>
+            <div class="content-block">
+                <h3>什么是传感器？</h3>
+                <p>传感器（Sensor）是一种检测装置，能感受到被测量的信息，并能将感受到的信息，按一定规律变换成为电信号或其他所需形式的信息输出，以满足信息的传输、处理、存储、显示、记录和控制等要求。</p>
+                <p>简单来说，传感器就是机器感知世界的器官，没有传感器，智能设备就无法获取外部环境信息。</p>
+                <p>现代传感器技术融合了微电子、材料科学、计算机技术、通信技术等多学科知识，是国家战略性新兴产业。</p>
+            </div>
+        </section>
+
+        <!-- 传感器分类 -->
+        <section id="type">
+            <h2 class="section-title">常见传感器分类</h2>
+            <div class="card-group">
+                <div class="card">
+                    <img src="https://picsum.photos/id/582/600/400" alt="温度传感器">
+                    <h3>温度传感器</h3>
+                    <p>检测环境或物体温度，如热电偶、热敏电阻、DS18B20，广泛用于家电、工业、医疗设备。</p>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/1059/600/400" alt="红外传感器">
+                    <h3>红外传感器</h3>
+                    <p>检测红外辐射，实现人体感应、测温、避障，常见于空调、安防、机器人避障系统。</p>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/628/600/400" alt="压力传感器">
+                    <h3>压力传感器</h3>
+                    <p>测量气体、液体压力，用于汽车胎压监测、液压系统、医疗监护仪等设备。</p>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/204/600/400" alt="光敏传感器">
+                    <h3>光敏传感器</h3>
+                    <p>感知光线强度，自动调节屏幕亮度、路灯控制、相机测光，是最常用的传感器之一。</p>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/177/600/400" alt="超声波传感器">
+                    <h3>超声波传感器</h3>
+                    <p>通过声波测距，用于倒车雷达、无人机避障、液位检测、智能小车等场景。</p>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/433/600/400" alt="加速度传感器">
+                    <h3>加速度传感器</h3>
+                    <p>检测运动加速度，手机屏幕旋转、计步器、无人机姿态控制都离不开它。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工作原理 -->
+        <section id="work">
+            <h2 class="section-title">传感器基本工作原理</h2>
+            <div class="content-block">
+                <h3>核心工作流程</h3>
+                <p><strong>1. 感知阶段：</strong>传感器敏感元件直接感受物理量（温度、压力、距离等）。</p>
+                <p><strong>2. 转换阶段：</strong>将物理量转换为微弱的电信号（电压、电流、电阻变化）。</p>
+                <p><strong>3. 处理阶段：</strong>通过电路放大、滤波、模数转换（ADC），将模拟信号转为数字信号。</p>
+                <p><strong>4. 输出阶段：</strong>将处理后的信号传输给单片机、计算机或控制系统。</p>
+                <br>
+                <h3>核心特性</h3>
+                <p>灵敏度、精度、响应时间、线性度、量程、稳定性是衡量传感器性能的关键指标。</p>
+            </div>
+        </section>
+
+        <!-- 应用场景 -->
+        <section id="apply">
+            <h2 class="section-title">传感器实际应用场景</h2>
+            <div class="content-block">
+                <h3>智能家居</h3>
+                <p>温湿度传感器、人体红外传感器、烟雾传感器、门窗磁传感器，实现智能照明、安防报警、环境自动调节。</p>
+                <h3>工业物联网</h3>
+                <p>振动传感器、压力传感器、气体传感器用于设备状态监测、安全生产、自动化产线控制。</p>
+                <h3>智能汽车</h3>
+                <p>雷达传感器、摄像头传感器、胎压传感器、加速度传感器支撑自动驾驶、安全预警、车况监测。</p>
+                <h3>医疗健康</h3>
+                <p>心率传感器、血氧传感器、体温传感器用于手环、监护仪、诊断设备，守护生命健康。</p>
+                <h3>农业物联网</h3>
+                <p>土壤湿度传感器、光照传感器、CO₂传感器实现精准灌溉、温室智能控制，提升农业产量。</p>
+            </div>
+        </section>
+
+        <!-- 未来趋势 -->
+        <section id="future">
+            <h2 class="section-title">传感器技术未来趋势</h2>
+            <div class="content-block">
+                <p>✅ <strong>微型化</strong>：体积更小、功耗更低，适用于可穿戴设备与植入式医疗设备</p>
+                <p>✅ <strong>智能化</strong>：内置AI算法，实现边缘计算、自主判断与决策</p>
+                <p>✅ <strong>多功能化</strong>：单一传感器可同时检测温度、湿度、气压等多种参数</p>
+                <p>✅ <strong>无线化</strong>：集成蓝牙、WiFi、LoRa等无线通信，实现无布线部署</p>
+                <p>✅ <strong>柔性传感器</strong>：可弯曲、可拉伸，应用于柔性电子、机器人皮肤</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>传感器技术科普网页 &copy; 2025 | 感知世界 · 智能未来</p>
+    </footer>
+
+</body>
+</html>
